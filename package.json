@@ -1,0 +1,30 @@
+{
+  "name": "prowider",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Prowider - lead generation and automatic lead distribution system (Book My Packers full stack internship assessment)",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "tsc --noEmit",
+    "db:setup": "node scripts/db-setup.mjs",
+    "test": "vitest run",
+    "check:concurrency": "node scripts/concurrency-check.mjs"
+  },
+  "dependencies": {
+    "next": "15.5.31",
+    "react": "19.1.1",
+    "react-dom": "19.1.1",
+    "pg": "8.16.3",
+    "zod": "4.1.11"
+  },
+  "devDependencies": {
+    "@types/node": "22.15.3",
+    "@types/pg": "8.15.5",
+    "@types/react": "19.1.9",
+    "@types/react-dom": "19.1.7",
+    "typescript": "5.9.2",
+    "vitest": "3.2.4"
+  }
+}
