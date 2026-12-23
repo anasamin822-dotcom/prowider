@@ -31,8 +31,8 @@ npm install
 cp .env.example .env.local
 # fill DATABASE_URL, PAYMENT_WEBHOOK_SECRET, TEST_TOOLS_TOKEN
 
-npm run db:setup     # applies db/schema.sql then db/seed.sql
-npm run dev          # http://localhost:3000
+npm run db:setup # applies db/schema.sql then db/seed.sql
+npm run dev # http://localhost:3000
 ```
 
 `npm run db:setup` is idempotent: it creates the schema, then seeds three services, eight providers (quota 10 each), the allocation rules, the allocation pools and the rotation cursors.
@@ -96,3 +96,8 @@ The rules live in the `allocation_rules` and `allocation_pools` tables, not in c
 | `PAYMENT_WEBHOOK_SECRET` | HMAC-SHA256 secret shared with the payment gateway |
 | `TEST_TOOLS_TOKEN` | Passcode for `/test-tools` and `/api/test/*` |
 | `SIMULATE_NOTIFICATION_FAILURE` | Optional. `true` makes every notification fail, for the retry demo |
+
+## Evaluation access
+
+- `/test-tools` passcode: `prowider-test-2026` (the same value as the `x-test-token` header for `/api/test/*`).
+- `/test-tools` signs its own webhook calls with `PAYMENT_WEBHOOK_SECRET`, so the success, failure, duplicate and bad-signature cases can all be run from the panel.
